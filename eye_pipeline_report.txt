@@ -1,0 +1,10 @@
+Samples: open=108  closed=112
+FP = open eye called CLOSED (false alarm) | FN = closed eye called OPEN (missed)
+YOLO                                acc= 48.2%  FP=101  FN=13
+CNN (sigmoid = P(open), as assumed)  acc= 50.5%  FP=108  FN=1
+CNN (sigmoid = P(closed), reversed)  acc= 49.5%  FP=0  FN=111
+YOLO mean P(closed): open eyes=0.91  closed eyes=0.89
+CNN  mean P(closed): open eyes=0.98  closed eyes=0.97  (assumed order)
+
+Neither model separates open/closed on this camera (accuracy near 50%).
+-> training on your own camera images is the fix (answer 'y' below).

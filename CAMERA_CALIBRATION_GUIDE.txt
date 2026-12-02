@@ -1,0 +1,30 @@
+CAMERA / EYE DETECTION UPDATE
+
+What changed:
+- Removed the fixed EAR=0.21 decision for all faces.
+- Startup calibration learns an open-eye baseline separately for left and right eyes.
+- The user must face the camera and keep both eyes naturally open during calibration.
+- Uses each eye's EAR divided by its own baseline.
+- Uses hysteresis: closed at <= 0.68 baseline, reopen at >= 0.82 baseline.
+- Both eyes must indicate closure before counting a closure.
+- A closure must persist for 0.35 s before it is counted, reducing false blink detections.
+- Drowsy alert requires 1.5 s sustained closure or high PERCLOS over the configured window.
+- Eye contours are bright green when open and bright red when closed, with a dark outline.
+- Text and dashboard are kept away from the eye region.
+
+First test:
+1. Keep the camera at the normal driver position and normal distance.
+2. Start main.py.
+3. Look straight at the camera with both eyes naturally open for the calibration period.
+4. Do not move the camera after calibration.
+5. Check that both eye contours remain green while eyes are open.
+6. Blink normally: this should not cause DROWSY.
+7. Close both eyes continuously: the DROWSY state should occur only after the configured duration.
+
+Calibration is not a medical measurement. Glasses glare, dark lighting, occlusion,
+camera angle, and face movement can still reduce landmark accuracy. The thresholds
+must be validated with recorded samples before any real-vehicle use.
+
+NOTE: The project retains the existing one-character car protocol:
+0 normal, 1 warning, 2 drowsy, 3 distracted, N unknown.
+During initial calibration state N is sent; the existing car firmware treats N as stop.

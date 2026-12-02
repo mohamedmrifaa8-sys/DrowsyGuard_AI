@@ -1,0 +1,10 @@
+Samples: open=120  closed=124
+FP = open eye called CLOSED (false alarm) | FN = closed eye called OPEN (missed)
+YOLO                               acc= 61.1%  FP=75  FN=20
+CNN (sigmoid = P(open), as assumed) acc= 50.8%  FP=120  FN=0
+CNN (sigmoid = P(closed), reversed) acc= 49.2%  FP=0  FN=124
+
+Verdict: CNN class order is as assumed (sigmoid = P(open)).
+YOLO and CNN agree on 73.4% of samples
+YOLO mean P(closed): open eyes=0.61  closed eyes=0.82
+CNN  mean P(closed): open eyes=0.98  closed eyes=0.97

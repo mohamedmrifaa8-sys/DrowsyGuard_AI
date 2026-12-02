@@ -1,0 +1,25 @@
+DROWSYGUARD SENSOR TELEMETRY UPDATE
+
+What this version does
+- Keeps the current camera URL, UDP IP/port and one-character camera-to-car state protocol unchanged.
+- Keeps ESP32-CAM TX on Nano D0/RX; no new Nano pins or wiring changes are required.
+- Nano sends MAX3010x BPM + raw IR over the existing HC-05/HC-06 Bluetooth link as H,bpm,ir.
+- Car Uno reads that packet alongside existing joystick/camera commands, samples MPU6050 pitch/roll, and outputs TEL records over its USB cable.
+- Python merges the latest valid sensor readings with the camera result once per second into data/drowsyguard_camera_v2.csv.
+- Ultrasonic distance is intentionally excluded from the dataset and Python viewer.
+
+IMPORTANT SETUP
+1. Upload arduino/Remote_Nano/Remote_Nano.ino to the remote Nano.
+2. Upload arduino/Car_Uno/Car_Uno.ino to the car Uno. The Uno sketch preserves the existing motor, servo, camera alert, and Bluetooth command handling; USB Serial is now machine-readable telemetry.
+3. Connect the car Uno to the PC by USB. Check its COM port in Windows Device Manager and set SERIAL_PORT in config.py (default COM3). Close Arduino Serial Monitor before running Python.
+4. Install requirements with: pip install -r requirements.txt
+5. Run run.bat. Sensor values are blank when the sensor signal is invalid or no fresh Uno telemetry arrives; no fake readings are written.
+
+Eye-state notes
+- Each eye has its own open-eye calibration baseline. Calibration should be performed facing the camera with both eyes naturally open and good lighting.
+- Blink/noisy frames are reduced using a 5-frame median, a 70th-percentile calibration baseline, separate close/open thresholds, and a 0.40-second closure confirmation.
+- Both eyes must be closed before a closure is counted. A short blink does not become a drowsy event.
+- This is a computer-vision estimate, not a medical or driver-safety certified system. Validate thresholds with recorded open/closed eye footage under the actual camera position and lighting.
+
+Bluetooth packet format (Nano -> Uno): H,<integer_bpm>,<raw_ir>
+USB record format (Uno -> PC): TEL,<millis>,<bpm>,<ir>,<pitch>,<roll>,<heart_valid>,<mpu_valid>

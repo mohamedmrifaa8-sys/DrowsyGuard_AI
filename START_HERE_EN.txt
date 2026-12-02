@@ -1,0 +1,28 @@
+DROWSYGUARD - PROFESSIONAL CAMERA UPDATE
+
+Open this folder in VS Code.
+Install dependencies once:
+    python -m pip install -r requirements.txt
+
+Start the full Python application:
+    python main.py
+
+Open the English dataset viewer:
+    python data_viewer.py
+
+Camera behavior:
+- First startup performs 2.5 seconds of open-eye calibration.
+- Face the camera with both eyes naturally open during calibration.
+- Do not change the camera position after calibration.
+- The eye contours are bright green while open and bright red while closed.
+- No labels are drawn on top of the eyes.
+- Short blinks are filtered; sustained closure is required for DROWSY.
+
+Dataset:
+    data/drowsyguard_camera_v2.csv
+
+Sensor fields for heart rate, pitch, roll and distance remain blank until
+actual Arduino telemetry is transmitted to the PC. No synthetic values are added.
+
+Test on a bench with wheels lifted. This is a prototype and is not validated
+for real vehicle operation.
