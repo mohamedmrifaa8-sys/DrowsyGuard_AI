@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DrowsyGuard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235ad1c5' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E">
+<script>
+  // apply saved theme/lang before first paint (storage may be unavailable)
+  try {
+    var th = localStorage.getItem('dg.theme'), lg = localStorage.getItem('dg.lang') || 'ar';
+    if (th) document.documentElement.dataset.theme = th;
+    var pl = localStorage.getItem('dg.palette') || 'navygold'; if (pl !== 'gold') document.documentElement.dataset.palette = pl;
+    document.documentElement.lang = lg; document.documentElement.dir = lg === 'ar' ? 'rtl' : 'ltr';
+  } catch (e) {}
+</script>
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Main">
+    <svg class="logo" id="logo" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M24 4 7 10v12c0 11 7 18 17 22 10-4 17-11 17-22V10L24 4z"/>
+      <path id="logoEye" d="M13 24s4.5-7 11-7 11 7 11 7-4.5 7-11 7-11-7-11-7z"/><circle cx="24" cy="24" r="3.2" fill="currentColor"/>
+    </svg>
+    <div class="nav" id="nav" role="list"></div>
+  </nav>
+  <div class="main">
+    <header class="top" id="top"></header>
+    <main class="page" id="page" tabindex="-1"></main>
+  </div>
+</div>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<dialog id="dlg"></dialog>
+<script src="/static/js/i18n.js"></script>
+<script src="/static/js/lib.js"></script>
+<script src="/static/js/live.js"></script>
+<script src="/static/js/pages.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
